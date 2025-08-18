@@ -3,7 +3,6 @@ import requests
 import geocoder
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import PromptTemplate
-from langchain-groq import ChatGroq
 
 llm = ChatOllama(
     model="llama2:7b",
@@ -53,7 +52,6 @@ def main():
     }
     response = requests.get(url, params=params)
     data = response.json()
-    print(data)
     prompt_with_values=prompt.format(data=data)
     response=llm.invoke(prompt_with_values)
     print(response.content)
